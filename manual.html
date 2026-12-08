@@ -153,6 +153,7 @@
       <tr><td data-t="m4a">Rotate</td><td data-t="m4">turns the picture by 90° – if the board sits differently in a stand or case</td></tr>
       <tr><td>Settings</td><td data-t="m5">shows a QR code to the settings page (see below)</td></tr>
       <tr><td data-t="m6a">Tip jar</td><td data-t="m6">QR code for a small Lightning tip to the developer – entirely optional</td></tr>
+      <tr><td data-t="m8a">Hibernate</td><td data-t="m8">the eye sleeps and only shows the night sky until you wake it (see “Hibernate” below)</td></tr>
       <tr><td data-t="m7a">Exit</td><td data-t="m7">closes the menu</td></tr>
     </table>
     <h3 data-t="u-dev-h">On the device itself</h3>
@@ -160,6 +161,14 @@
       <li data-t="d1"><b>Knock twice</b> (on the table next to it or on the case): shows the price too. Best clearly with a small pause, “knock … knock” – a very fast “knockknock” counts as one knock.</li>
       <li data-t="d2"><b>Shake:</b> it gets dizzy.</li>
       <li data-t="d3"><b>Pick it up:</b> it notices and looks at you. <b>Tilt it:</b> its gaze rolls a little to the lower side.</li>
+    </ul>
+    <h3 data-t="u-hib-h">Hibernate</h3>
+    <p data-t="u-hib">Need a break from the market? In hibernation the eye sleeps day and night and only dreams of the night sky – no prices, no moods, no announcements. It stays that way until you wake it, even after a power cut or an update. Brightness and night dimming stay as you set them.</p>
+    <ul>
+      <li data-t="u-hib1"><b>Start:</b> in the menu, hold your finger on “Hibernate” – or tick “Hibernate” on the settings page.</li>
+      <li data-t="u-hib2"><b>Wake:</b> hold your finger on the display for about a second (or swipe up) until “Wake up?” appears. Lift your finger, then hold it there once more while the sign is shown. Or untick “Hibernate” on the settings page.</li>
+      <li data-t="u-hib3">Taps, knocks, shaking and picking it up don't wake it – on purpose, so a bump can't either.</li>
+      <li data-t="u-hib4">With <b>eyes side by side</b>, an eye in hibernation doesn't take part; once it's awake, the others find it again.</li>
     </ul>
     <h3 data-t="u-pow-h">Power</h3>
     <p data-t="u-pow">The eye runs on any USB power adapter, e.g. a phone charger, via USB-C. It starts as soon as it gets power – there is no power button. For running, any USB-C cable will do; only installing the firmware needs a data cable.</p>
@@ -169,7 +178,8 @@
        Sat Stacker s5s + Menue m2s/u4: 1.0.26 - Stufen, Rekorde je Stufe, Wischen im Menue; das Auge heisst "das Auge",
        die Seifenblase nur als Vergleich - Hilli 20.11.2026, "Blase" klingt im Krypto-Umfeld nach Spekulationsblase;
        m2s 1.0.27: Nullage in jeder Haltung, auch senkrecht im Staender - 3D-Steuerung, Handtest 21.11.2026;
-       Augenart s11 + Zwei Augen s12 + Hilfe h10: 1.0.31, webui.cpp "Eye style" / "Eyes side by side", peers.cpp ESP-NOW) -->
+       Augenart s11 + Zwei Augen s12 + Hilfe h10: 1.0.31, webui.cpp "Eye style" / "Eyes side by side", peers.cpp ESP-NOW;
+       Winterschlaf m8/u-hib*/s13/h11 + set-upd: 1.0.35, main.cpp MENU_EN/MENU_DE + hibAsk, webui.cpp "Hibernate") -->
   <section id="settings">
     <h2 data-t="set-h">4. The settings page</h2>
     <p data-t="set-open"><b>Open it:</b> your phone must be in the same Wi-Fi as the eye. On the eye, swipe up until it says <b>“Settings”</b> and hold your finger on it. Scan the QR code with your phone camera and tap the link. (The address is shown below the code; on a computer <b>http://moonwatcher.local</b> usually works too.) A tap closes the QR code.</p>
@@ -180,6 +190,7 @@
       <li data-t="s11"><b>Eye style:</b> normal or <b>cat eye</b> – a slit pupil that means exactly the same as the round one: narrow in a calm market, wide in a wild one, wide open in the dark like a real cat's, round when it shows the price. The eye switches behind a blink.</li>
       <li data-t="s3"><b>Brightness</b> and <b>night dimming</b>: between two times of day the eye gets darker; a tap lights it up for 30 seconds. Things you start yourself (Moonball, demo, menu QR codes) stay bright. Same hour for “from” and “to” = always dimmed. Stars and sleep come regardless of the dimmer.</li>
       <li data-t="s4"><b>Clock in the eye</b>, <b>rotate display</b>, <b>demo mode</b> (the demo repeats endlessly, e.g. for a shop window), <b>Milky Way</b> in the night sky while the eye sleeps.</li>
+      <li data-t="s13"><b>Hibernate:</b> the eye sleeps and only shows the night sky – see “Hibernate” above. Untick it to wake the eye.</li>
       <li data-t="s9"><b>Snow when it snows outside</b> (on from the start): from November to March the eye asks the Norwegian weather service <b>MET Norway</b> about every 30 minutes for the weather in the city you set – only the city, never an address. If it snows there, it snows in the eye too: light, moderate or heavy. MET Norway sees your connection's IP address and the city's coordinates. Weather data: <a href="https://api.met.no/" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> – the snow in the eye is derived from it.</li>
       <li data-t="s10"><b>ISS in the sky when it passes over your city</b> (on from the start): when the International Space Station crosses the sky above your city and can be seen outside (it is dark there and the station is still in sunlight), it drifts across the eye's sky in real time – a pass takes four to six minutes – and the eye follows it with its gaze. Passes that climb higher than 20 degrees are announced once, while the eye is awake; a sleeping eye is not woken. For this the eye fetches the station's orbit from <a href="https://celestrak.org/" rel="noopener">CelesTrak</a> once a day – the request contains no location, the passes are worked out in the device.</li>
       <li data-t="s5"><b>Moonball:</b> difficulty (up to “cheater”), steering sensitivity, invert steering.</li>
@@ -189,7 +200,7 @@
       <li data-t="s7"><b>Price, “Below ATH” and the sparkle chart</b> (see above) – they update by themselves while the page is open.</li>
       <li data-t="s8"><b>Language</b> (English / Deutsch) at the top.</li>
     </ul>
-    <p data-t="set-upd"><b>Updates:</b> once a day the eye checks over Wi-Fi whether there is a new version – and if there is, installs it by itself. Don't want to wait for the next check? Tap <b>“Check for updates”</b>. If an update ever doesn't work out, the eye goes back to the previous version on its own.</p>
+    <p data-t="set-upd"><b>Updates:</b> once a day the eye checks over Wi-Fi whether there is a new version – and if there is, installs it by itself, even in hibernation (it sleeps on afterwards). Don't want to wait for the next check? Tap <b>“Check for updates”</b>. If an update ever doesn't work out, the eye goes back to the previous version on its own.</p>
   </section>
 
   <section id="help">
@@ -197,6 +208,7 @@
     <ul>
       <li data-t="h1"><b>Grey eye:</b> it has no prices for a moment. Usually they come back within a few minutes, also after a Wi-Fi outage. If not: unplug it briefly and plug it back in.</li>
       <li data-t="h2"><b>Doesn't react to touch:</b> knock twice – that also wakes the touch sensor.</li>
+      <li data-t="h11"><b>Only the night sky, even by day, and taps do nothing:</b> the eye is in hibernation. Hold your finger on the display until “Wake up?” appears, then hold once more – see “Hibernate” above.</li>
       <li data-t="h3"><b>Brightness slider does nothing:</b> night dimming is probably active – the page says so; then the night brightness applies.</li>
       <li data-t="h4"><b>New router or Wi-Fi password:</b> on the settings page, tap “Set up Wi-Fi again”. If the eye can't find its Wi-Fi, it shows a QR code for setting it up – just like the first time, see the <a href="flash.html">install page</a>.</li>
       <li data-t="h5"><b>Picture upside down or sideways:</b> menu → Rotate.</li>
@@ -278,11 +290,18 @@
     m4a: 'Rotate (Drehen)', m4: 'dreht das Bild um 90° – falls das Board anders in einem Ständer oder Gehäuse sitzt',
     m5: 'zeigt einen QR-Code zur Einstellungsseite (siehe unten)',
     m6a: 'Tip jar (Trinkgeld)', m6: 'QR-Code für ein kleines Lightning-Trinkgeld an den Entwickler – ganz freiwillig',
+    m8a: 'Hibernate (Winterschlaf)', m8: 'das Auge schläft und zeigt nur den Nachthimmel, bis du es weckst (siehe „Winterschlaf“ unten)',
     m7a: 'Exit (Ende)', m7: 'schließt das Menü',
     'u-dev-h': 'Am Gerät selbst',
     d1: '<b>Zweimal anklopfen</b> (auf den Tisch daneben oder ans Gehäuse): zeigt auch den Kurs. Am besten deutlich mit kleiner Pause, „klopf … klopf“ – ein sehr schnelles „klopfklopf“ zählt als ein Klopfen.',
     d2: '<b>Schütteln:</b> Dem Auge wird schwindlig.',
     d3: '<b>Hochheben:</b> Es merkt das und schaut dich an. <b>Neigen:</b> Der Blick rollt etwas zur tieferen Seite.',
+    'u-hib-h': 'Winterschlaf',
+    'u-hib': 'Mal Pause vom Markt? Im Winterschlaf schläft das Auge Tag und Nacht und träumt nur vom Nachthimmel – keine Kurse, keine Stimmungen, keine Meldungen. Das bleibt so, bis du es weckst, auch nach einem Stromausfall oder Update. Helligkeit und Nachtdimmer bleiben, wie du sie eingestellt hast.',
+    'u-hib1': '<b>Einschalten:</b> im Menü den Finger auf „Hibernate“ (deutsch „Winterschlaf“) halten – oder auf der Einstellungsseite „Winterschlaf“ anhaken.',
+    'u-hib2': '<b>Wecken:</b> den Finger etwa eine Sekunde aufs Display halten (oder nach oben wischen), bis „Wecken?“ erscheint. Loslassen und noch einmal halten, solange das Schild steht. Oder auf der Einstellungsseite den Haken bei „Winterschlaf“ herausnehmen.',
+    'u-hib3': 'Tippen, Klopfen, Schütteln und Hochheben wecken es nicht – mit Absicht, damit es auch kein Rempler tut.',
+    'u-hib4': 'Bei <b>Zwei Augen</b> macht ein Auge im Winterschlaf nicht mit; ist es wieder wach, finden die anderen es wieder.',
     'u-pow-h': 'Strom',
     'u-pow': 'Das Auge läuft an jedem USB-Netzteil, z. B. einem Handy-Ladegerät, über USB-C. Es startet, sobald es Strom hat – einen Einschaltknopf gibt es nicht. Zum Betrieb reicht jedes USB-C-Kabel; nur zum Installieren der Firmware braucht es ein Datenkabel.',
     'set-h': '4. Die Einstellungsseite',
@@ -293,6 +312,7 @@
     s11: '<b>Augenart:</b> normal oder <b>Katzenauge</b> – eine Schlitzpupille, die genau dasselbe bedeutet wie die runde: eng bei ruhigem Markt, weit bei wildem, im Dunkeln weit offen wie bei einer echten Katze, rund, wenn sie den Kurs zeigt. Gewechselt wird hinter einem Blinzeln.',
     s3: '<b>Helligkeit</b> und <b>Nachtdimmer</b>: Zwischen zwei Uhrzeiten wird das Auge dunkler; Antippen macht es für 30 Sekunden hell. Was du selbst startest (Moonball, Demo, QR-Codes aus dem Menü), bleibt hell. Gleiche Stunde bei „von“ und „bis“ = immer gedimmt. Sterne und Schlaf kommen unabhängig vom Dimmer.',
     s4: '<b>Uhr im Auge</b>, <b>Anzeige drehen</b>, <b>Demo-Modus</b> (die Demo läuft endlos, z. B. im Schaufenster), <b>Milchstraße</b> am Nachthimmel, während das Auge schläft.',
+    s13: '<b>Winterschlaf:</b> Das Auge schläft und zeigt nur den Nachthimmel – siehe „Winterschlaf“ oben. Haken raus weckt es.',
     s9: '<b>Schnee, wenn es draußen schneit</b> (ab Werk an): Von November bis März fragt das Auge etwa alle 30 Minuten den norwegischen Wetterdienst <b>MET Norway</b> nach dem Wetter in der eingestellten Stadt – nur die Stadt, nie eine Adresse. Schneit es dort, schneit es auch im Auge: leicht, mittel oder stark. MET Norway sieht dabei die IP-Adresse deines Anschlusses und die Koordinaten der Stadt. Wetterdaten: <a href="https://api.met.no/" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> – der Schnee im Auge ist daraus abgeleitet.',
     s10: '<b>ISS am Himmel, wenn sie über deine Stadt zieht</b> (ab Werk an): Fliegt die Internationale Raumstation über deine Stadt und ist draußen zu sehen (dort ist es dunkel, und die Station steht noch in der Sonne), zieht sie in Echtzeit über den Himmel des Auges – ein Überflug dauert vier bis sechs Minuten –, und das Auge schaut ihr nach. Überflüge, die höher als 20 Grad steigen, meldet es einmal, solange es wach ist; ein schlafendes Auge wird nicht geweckt. Dafür holt das Auge einmal am Tag die Bahndaten der Station von <a href="https://celestrak.org/" rel="noopener">CelesTrak</a> – die Anfrage enthält keinen Ort, die Überflüge rechnet das Gerät selbst aus.',
     s5: '<b>Moonball:</b> Schwierigkeit (bis „Schummler“), Lenk-Empfindlichkeit, Lenkrichtung umkehren.',
@@ -301,10 +321,11 @@
     s6: '<b>Weitere Coins:</b> einen anderen Coin wählen oder eine <b>Watchlist</b> setzen – das Auge wechselt dann alle paar Minuten zwischen den angehakten Coins. Wechsel aus bringt es zurück zu dem Coin, den du selbst gewählt hast.',
     s7: '<b>Kurs, „Unter ATH“ und das Funkel-Diagramm</b> (siehe oben) – sie aktualisieren sich von selbst, solange die Seite offen ist.',
     s8: '<b>Sprache</b> (English / Deutsch) ganz oben.',
-    'set-upd': '<b>Updates:</b> Einmal am Tag schaut das Auge übers WLAN nach, ob es eine neue Version gibt – und wenn ja, installiert es sie von selbst. Nicht bis zur nächsten Suche warten? <b>„Nach Update suchen“</b> antippen. Klappt ein Update einmal nicht, geht das Auge von selbst zur vorigen Version zurück.',
+    'set-upd': '<b>Updates:</b> Einmal am Tag schaut das Auge übers WLAN nach, ob es eine neue Version gibt – und wenn ja, installiert es sie von selbst, auch im Winterschlaf (danach schläft es weiter). Nicht bis zur nächsten Suche warten? <b>„Nach Update suchen“</b> antippen. Klappt ein Update einmal nicht, geht das Auge von selbst zur vorigen Version zurück.',
     'help-h': '5. Wenn etwas komisch ist',
     h1: '<b>Graues Auge:</b> Es hat kurz keine Kurse. Meist kommen sie nach ein paar Minuten von selbst wieder, auch nach einem WLAN-Ausfall. Wenn nicht: kurz abstecken und wieder einstecken.',
     h2: '<b>Reagiert nicht auf Berührung:</b> zweimal anklopfen – das weckt auch den Touch-Sensor.',
+    h11: '<b>Nur Nachthimmel, auch am Tag, und Tippen tut nichts:</b> Das Auge ist im Winterschlaf. Den Finger aufs Display halten, bis „Wecken?“ erscheint, dann noch einmal halten – siehe „Winterschlaf“ oben.',
     h3: '<b>Helligkeitsregler tut nichts:</b> Wahrscheinlich ist der Nachtdimmer aktiv – die Seite sagt es dann; es gilt die Helligkeit nachts.',
     h4: '<b>Neuer Router oder neues WLAN-Passwort:</b> auf der Einstellungsseite „WLAN neu einrichten“ antippen. Findet das Auge sein WLAN nicht, zeigt es einen QR-Code zum Einrichten – genau wie beim ersten Mal, siehe <a href="flash.html">Installationsseite</a>.',
     h5: '<b>Bild steht auf dem Kopf oder seitlich:</b> Menü → Rotate (Drehen).',
